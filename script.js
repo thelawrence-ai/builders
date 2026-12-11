@@ -111,4 +111,59 @@
     }
   }
 
+
+  // Whole-page storytelling: chapter navigation, scene entrances and gentle parallax.
+  const chapters = [...document.querySelectorAll('[data-story-chapter]')];
+  const railLinks = [...document.querySelectorAll('.story-rail nav a')];
+  const railCurrent = document.querySelector('#story-rail-current');
+  if (chapters.length && 'IntersectionObserver' in window) {
+    const chapterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const chapter = entry.target;
+        const id = chapter.id;
+        railLinks.forEach(link => {
+          const active = link.getAttribute('href') === '#' + id;
+          link.classList.toggle('is-active', active);
+          if (active) link.setAttribute('aria-current', 'step');
+          else link.removeAttribute('aria-current');
+        });
+        if (railCurrent) railCurrent.textContent = chapter.dataset.storyChapter + ' / ' + chapter.dataset.storyName.toUpperCase();
+        chapter.classList.remove('chapter-enter');
+        requestAnimationFrame(() => chapter.classList.add('chapter-enter'));
+      });
+    }, { rootMargin: '-42% 0px -42% 0px', threshold: 0 });
+    chapters.forEach(chapter => chapterObserver.observe(chapter));
+  }
+
+  if (!reduceMotion) {
+    let storyTicking = false;
+    const heroImage = document.querySelector('.hero-image');
+    function updateStoryParallax() {
+      const y = window.scrollY || 0;
+      if (heroImage && y < window.innerHeight * 1.2) {
+        heroImage.style.transform = 'scale(1.02) translate3d(0,' + (y * 0.12) + 'px,0)';
+      }
+      document.querySelectorAll('.project-card.is-in-view .project-photo').forEach(photo => {
+        const rect = photo.getBoundingClientRect();
+        const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.035;
+        photo.style.backgroundPosition = 'center calc(50% + ' + offset + 'px)';
+      });
+      storyTicking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!storyTicking) {
+        requestAnimationFrame(updateStoryParallax);
+        storyTicking = true;
+      }
+    }, { passive: true });
+    const projectCards = document.querySelectorAll('.project-card');
+    if ('IntersectionObserver' in window) {
+      const projectObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => entry.target.classList.toggle('is-in-view', entry.isIntersecting));
+      }, { threshold: 0.15 });
+      projectCards.forEach(card => projectObserver.observe(card));
+    }
+  }
+
 })();
