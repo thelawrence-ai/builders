@@ -75,3 +75,32 @@ body{overflow-x:hidden}
 @media(max-width:900px){.build-story-layout{gap:5%}.build-scene{height:420px}.build-structure{transform:translateX(-50%) scale(.86);transform-origin:bottom center}.build-step{min-height:420px}.build-story-heading{gap:25px}}
 @media(max-width:650px){.build-story-heading{display:block;margin-bottom:40px}.build-story-heading h2{font-size:48px}.build-story-heading>p{margin-top:20px}.build-story-layout{grid-template-columns:1fr;gap:0}.build-visual-sticky{top:0;z-index:5;padding:10px}.build-scene{height:330px;margin:10px 0}.build-structure{transform:translateX(-50%) scale(.68);transform-origin:bottom center}.build-crane{transform:scale(.8);transform-origin:bottom left}.build-step{min-height:330px;padding:55px 8px;opacity:.42}.build-step h3{font-size:39px;margin:22px 0 15px}.build-step p{font-size:12px}.build-visual-bottom{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.build-step,.build-floor,.build-core,.build-glass,.build-roof{transition:none}.build-step{opacity:1;transform:none}}
+
+
+/* A continuous chapter-led landing page */
+.story-rail{position:fixed;z-index:30;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:15px;mix-blend-mode:normal;pointer-events:auto}
+.story-rail-label,.story-rail-current{writing-mode:vertical-rl;transform:rotate(180deg);font:8px var(--mono);letter-spacing:.16em;color:rgba(226,232,240,.48);white-space:nowrap}
+.story-rail nav{display:flex;flex-direction:column;gap:13px;padding:13px 0}
+.story-rail nav a{display:flex;align-items:center;gap:8px;text-decoration:none;color:rgba(226,232,240,.36);font:8px var(--mono);transition:color .35s,transform .35s}
+.story-rail nav a i{display:block;width:5px;height:5px;border:1px solid currentColor;border-radius:50%;transition:height .35s,width .35s,background .35s,border-radius .35s}
+.story-rail nav a span{opacity:0;transform:translateX(5px);transition:opacity .3s,transform .3s}
+.story-rail nav a:hover span,.story-rail nav a.is-active span{opacity:1;transform:translateX(0)}
+.story-rail nav a.is-active{color:var(--accent)}
+.story-rail nav a.is-active i{height:19px;width:3px;border-radius:2px;background:var(--accent);border-color:var(--accent)}
+.story-rail-current{color:var(--accent);opacity:.8}
+[data-story-chapter]{position:relative;isolation:isolate}
+[data-story-chapter]>.section-kicker,[data-story-chapter] .intro-grid>* ,[data-story-chapter] .section-heading>* ,[data-story-chapter] .projects-top>* ,[data-story-chapter] .process-head>* ,[data-story-chapter] .contact-grid>*{transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+[data-story-chapter].chapter-enter .section-kicker,[data-story-chapter].chapter-enter .intro-grid>* ,[data-story-chapter].chapter-enter .section-heading>* ,[data-story-chapter].chapter-enter .projects-top>* ,[data-story-chapter].chapter-enter .process-head>* ,[data-story-chapter].chapter-enter .contact-grid>*{animation:chapter-enter .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes chapter-enter{from{opacity:.2;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.hero-image{will-change:transform}
+.project-photo{position:relative;overflow:hidden}
+.project-card{overflow:hidden}
+.project-card .project-photo{transform:scale(1.04);transition:filter .7s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.project-card.is-in-view .project-photo{transform:scale(1)}
+.project-card:hover .project-photo{transform:scale(1.045)}
+.section-kicker{position:relative}
+.section-kicker:after{content:"";display:inline-block;vertical-align:middle;width:0;height:1px;background:var(--accent);margin-left:12px;transition:width .8s ease}
+.chapter-enter .section-kicker:after{width:42px}
+@media(max-width:1100px){.story-rail{right:9px}.story-rail-label,.story-rail-current{display:none}.story-rail nav{gap:10px}}
+@media(max-width:650px){.story-rail{right:8px;top:auto;bottom:12px;transform:none;background:rgba(11,13,16,.82);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:30px;padding:8px 10px}.story-rail nav{flex-direction:row;gap:9px;padding:0}.story-rail nav a i{width:5px;height:5px}.story-rail nav a.is-active i{width:17px;height:4px}.story-rail nav a span{display:none}}
+@media(prefers-reduced-motion:reduce){[data-story-chapter] *{animation:none!important;transition:none!important}.story-rail nav a span{opacity:1;transform:none}}
