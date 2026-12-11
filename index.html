@@ -14,6 +14,21 @@
 </head>
 <body>
   <div class="page-noise" aria-hidden="true"></div>
+  <aside class="story-rail" aria-label="Story chapters">
+    <span class="story-rail-label">THE APEX STORY</span>
+    <nav>
+      <a href="#hero" class="is-active" aria-label="Chapter 1: The vision"><i></i><span>01</span></a>
+      <a href="#about" aria-label="Chapter 2: The purpose"><i></i><span>02</span></a>
+      <a href="#build-story" aria-label="Chapter 3: The making"><i></i><span>03</span></a>
+      <a href="#services" aria-label="Chapter 4: The expertise"><i></i><span>04</span></a>
+      <a href="#projects" aria-label="Chapter 5: The impact"><i></i><span>05</span></a>
+      <a href="#process" aria-label="Chapter 6: The method"><i></i><span>06</span></a>
+      <a href="#estimate" aria-label="Chapter 7: The scale"><i></i><span>07</span></a>
+      <a href="#contact" aria-label="Chapter 8: The next chapter"><i></i><span>08</span></a>
+    </nav>
+    <span class="story-rail-current" id="story-rail-current">01 / THE VISION</span>
+  </aside>
+
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="APEX Infrastructure home">
       <span class="brand-mark">A<span>/</span></span>
@@ -27,7 +42,7 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" id="hero" data-story-chapter="01" data-story-name="The vision">
       <div class="hero-image" role="img" aria-label="Modern industrial construction site"></div>
       <div class="hero-shade"></div>
       <div class="hero-content">
@@ -42,7 +57,7 @@
       <div class="hero-corner"><span>13°04' N</span><span>80°16' E</span></div>
     </section>
 
-    <section class="intro section-pad" id="about">
+    <section class="intro section-pad" id="about" data-story-chapter="02" data-story-name="The purpose">
       <div class="section-kicker"><span>01</span> / WHO WE ARE</div>
       <div class="intro-grid">
         <h2>We build the<br><span>foundation</span> of<br>what’s next.</h2>
@@ -57,7 +72,7 @@
     </section>
 
 
-    <section class="build-story section-pad" id="build-story">
+    <section class="build-story section-pad" id="build-story" data-story-chapter="03" data-story-name="The making">
       <div class="section-kicker"><span>02</span> / THE MAKING OF A LANDMARK</div>
       <div class="build-story-heading">
         <h2>From bare ground<br>to <span>bold skyline.</span></h2>
@@ -115,7 +130,7 @@
       </div>
     </section>
 
-    <section class="services section-pad" id="services">
+    <section class="services section-pad" id="services" data-story-chapter="04" data-story-name="The expertise">
       <div class="section-heading"><div class="section-kicker"><span>02</span> / WHAT WE DO</div><h2>Built on expertise.<br><span>Driven by purpose.</span></h2><p>Integrated capabilities for projects that shape industries, communities, and the future.</p></div>
       <div class="service-list">
         <article class="service-row"><span class="service-no">01</span><div><h3>Civil &amp; Structural</h3><p>Strong foundations and resilient structures engineered for generations.</p></div><span class="service-arrow">↗</span></article>
@@ -125,7 +140,7 @@
       </div>
     </section>
 
-    <section class="projects section-pad" id="projects">
+    <section class="projects section-pad" id="projects" data-story-chapter="05" data-story-name="The impact">
       <div class="projects-top"><div><div class="section-kicker"><span>03</span> / SELECTED WORK</div><h2>Proof in<br><span>every detail.</span></h2></div><p>A selection of project types that reflect our approach to complex challenges. Replace these illustrative examples with verified company projects before publishing.</p></div>
       <div class="project-grid">
         <article class="project-card project-large"><div class="project-photo photo-one"></div><div class="project-meta"><div><small>01 / INDUSTRIAL</small><h3>Advanced Manufacturing Hub</h3></div><span>↗</span></div></article>
@@ -134,7 +149,7 @@
       </div>
     </section>
 
-    <section class="process section-pad" id="process">
+    <section class="process section-pad" id="process" data-story-chapter="06" data-story-name="The method">
       <div class="section-kicker"><span>04</span> / HOW WE WORK</div>
       <div class="process-head"><h2>Clarity at every<br><span>stage of the build.</span></h2><p>Disciplined project delivery, transparent communication, and a shared commitment to getting it right.</p></div>
       <div class="process-grid">
@@ -145,12 +160,12 @@
       </div>
     </section>
 
-    <section class="estimate section-pad">
+    <section class="estimate section-pad" id="estimate" data-story-chapter="07" data-story-name="The scale">
       <div class="estimate-copy"><div class="section-kicker"><span>05</span> / START A CONVERSATION</div><h2>Every great build<br>starts with a <span>number.</span></h2><p>Tell us the approximate scale of your project. We’ll use it as a starting point for a conversation—not as a construction quote.</p></div>
       <div class="estimate-panel"><label for="area">Approximate project area</label><div class="area-value"><strong id="area-value">10,000</strong><span> SQ. FT.</span></div><input id="area" type="range" min="1000" max="100000" step="1000" value="10000"><div class="range-labels"><span>1,000 SQ. FT.</span><span>100,000 SQ. FT.</span></div><div class="estimate-foot"><span>PROJECT SCALE INDICATOR</span><span id="scale-label">SMALL / MEDIUM</span></div><a href="#contact" class="button button-light">Discuss your project <span>↗</span></a></div>
     </section>
 
-    <section class="contact section-pad" id="contact">
+    <section class="contact section-pad" id="contact" data-story-chapter="08" data-story-name="The next chapter">
       <div class="section-kicker"><span>06</span> / LET’S BUILD</div><div class="contact-grid"><h2>Have a project<br>in <em>mind?</em></h2><div><p>Let’s talk about what you’re planning and how we can help bring it to life.</p><a class="contact-email" href="mailto:projects@apexinfrastructure.example">projects@apexinfrastructure.example <span>↗</span></a><small>Replace this placeholder email with your verified business contact.</small></div></div>
     </section>
   </main>
