@@ -82,7 +82,6 @@
   } else {
     document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
   }
-})();
 
 
   // Scroll-linked building growth and side-by-side project story
@@ -111,3 +110,5 @@
       activateBuildStage(3);
     }
   }
+
+})();
