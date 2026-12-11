@@ -83,3 +83,31 @@
     document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
   }
 })();
+
+
+  // Scroll-linked building growth and side-by-side project story
+  const buildScene = document.querySelector('.build-scene');
+  const buildSteps = [...document.querySelectorAll('.build-step')];
+  const buildCount = document.querySelector('#build-count');
+  const buildLabel = document.querySelector('#build-scene-label');
+  const buildLabels = ['SITE PREPARATION', 'STRUCTURAL FRAME', 'FACADE & SERVICES', 'PROJECT COMPLETE'];
+  function activateBuildStage(index) {
+    if (!buildScene || !buildSteps.length) return;
+    const stage = Math.max(0, Math.min(index, buildSteps.length - 1));
+    buildScene.dataset.buildStage = String(stage);
+    buildSteps.forEach((step, i) => step.classList.toggle('is-active', i === stage));
+    if (buildCount) buildCount.textContent = String(stage + 1).padStart(2, '0');
+    if (buildLabel) buildLabel.textContent = buildLabels[stage];
+  }
+  if (buildScene && buildSteps.length) {
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      const buildObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) activateBuildStage(Number(entry.target.dataset.buildStep));
+        });
+      }, {rootMargin: '-38% 0px -38% 0px', threshold: 0});
+      buildSteps.forEach(step => buildObserver.observe(step));
+    } else {
+      activateBuildStage(3);
+    }
+  }
